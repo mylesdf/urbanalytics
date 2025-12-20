@@ -1,4 +1,4 @@
-## 🛠 Developer Manual
+## Developer Manual
 
 This document is intended for future developers who will take over this system. It provides the technical specifications and instructions required to install, run, and extend the Urbanalytics application.
 
