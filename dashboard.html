@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Dashboard | Urbanalytics</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; font-size: 13px; background: #f8fafc; }
+        
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background: white; border-bottom: 1px solid #eee; }
+        .nav-links a { margin: 0 15px; text-decoration: none; color: #555; font-size: 14px; font-weight: 500; }
+        .auth-btns button { padding: 8px 18px; border-radius: 6px; border: 1px solid #ccc; background: white; cursor: pointer; margin-left: 10px; font-weight: 600; }
+        .blue-btn { background: #4f46e5 !important; color: white !important; border: none !important; }
+
+        .flex { display: flex; height: calc(100vh - 72px); }
+        .side { width: 280px; padding: 25px; background: #0f172a; color: white; overflow-y: auto; }
+        .main { flex: 1; display: flex; flex-direction: column; }
+        
+        #map { height: 55%; background: #e2e8f0; border-bottom: 1px solid #cbd5e1; }
+        .chart-container { flex: 1; padding: 25px; background: white; }
+        
+        input { width: 100%; padding: 10px; margin-bottom: 12px; border-radius: 6px; border: none; font-size: 13px; color: #333; }
+        .action-btn { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 6px; border: none; cursor: pointer; font-weight: 700; transition: 0.2s; }
+        .btn-blue { background: #4f46e5; color: white; }
+        .btn-outline { background: transparent; border: 1px solid #334155; color: #94a3b8; }
+        
+        .box { margin: 20px 0; padding: 18px; background: #1e293b; border-radius: 10px; border: 1px solid #334155; }
+        .item { color: #818cf8; cursor: pointer; display: block; margin-top: 10px; text-decoration: none; font-weight: 600; }
+        
+        h4 { margin: 0 0 10px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #64748b; }
+
+        .clear-link { display: block; margin-top: 15px; font-size: 10px; color: #ef4444; cursor: pointer; text-decoration: none; text-align: center; opacity: 0.7; }
+        .clear-link:hover { opacity: 1; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div style="font-weight: 800; font-size: 20px; color: #0f172a;">Urbanalytics</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html" style="color:#4f46e5;">Dashboard</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="auth-btns">
+            <button>Still Cant Log In</button>
+            <button class="blue-btn">Still Trying To Sign Up</button>
+        </div>
+    </nav>
+
+    <div class="flex">
+        <div class="side">
+            <h4>Map Explorer</h4>
+            <input type="text" id="in" placeholder="Enter Country">
+            <button class="action-btn btn-blue" onclick="go(false)">Analyze Country</button>
+            <button class="action-btn btn-outline" onclick="go(true)">Add Comparison Country</button>
+            
+            <div class="box">
+                <h4>Population Statistics</h4>
+                <div id="stats" style="color: #cbd5e1; line-height: 1.5;">Search to view Country Insights</div>
+            </div>
+            
+            <button class="action-btn btn-outline" onclick="save()" style="border-color: #4f46e5; color: white;">Bookmark Country</button>
+            
+            <div id="marks" style="margin-top: 35px;">
+                <h4>Bookmarked Countries</h4>
+                <div id="list"></div>
+                <a class="clear-link" onclick="clearBookmarks()">Clear All Bookmarks</a>
+            </div>
+        </div>
+        
+        <div class="main">
+            <div id="map"></div>
+            <div class="chart-container">
+                <canvas id="canvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var m = L.map('map', { zoomControl: false }).setView([20, 0], 2);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png').addTo(m);
+        
+        var layers = [], h;
+        var ctx = document.getElementById('canvas').getContext('2d');
+        h = new Chart(ctx, { 
+            type: 'line', 
+            data: { labels: [], datasets: [] }, 
+            options: { 
+                maintainAspectRatio: false,
+                plugins: { legend: { labels: { font: { weight: 'bold' } } } }
+            } 
+        });
+
+        async function go(comp) {
+            var v = document.getElementById('in').value;
+            if (!v) return;
+            const r1 = await fetch(`https://restcountries.com/v3.1/name/${v}`);
+            const d1 = await r1.json();
+            const res = d1[0];
+            const lat = res.latlng[0], lon = res.latlng[1];
+            
+            if(!comp) { 
+                layers.forEach(l => m.removeLayer(l)); 
+                layers = []; 
+                h.data.datasets = []; 
+                document.getElementById('stats').innerHTML = ''; 
+            }
+            
+            layers.push(L.marker([lat, lon]).addTo(m));
+            m.flyTo([lat, lon], 3);
+            
+            const r2 = await fetch(`https://api.worldbank.org/v2/country/${res.cca2}/indicator/SP.POP.TOTL?format=json`);
+            const d2 = await r2.json();
+            
+            if(d2[1]) {
+                var data = d2[1].sort((a,b) => a.date - b.date);
+                var last = data[data.length - 1].value;
+                var dens = Math.round(last / res.area);
+
+                document.getElementById('stats').innerHTML += `<div style="margin-bottom:12px;"><b>${res.name.common}</b><br>Population: <b>${last.toLocaleString()}</b><br>Density: <b>${dens} p/km²</b></div>`;
+                
+                h.data.labels = data.map(i => i.date);
+                h.data.datasets.push({ 
+                    label: res.name.common, 
+                    data: data.map(i => i.value), 
+                    borderColor: comp ? '#ef4444' : '#4f46e5',
+                    fill: true,
+                    backgroundColor: comp ? 'rgba(239, 68, 68, 0.1)' : 'rgba(79, 70, 229, 0.1)',
+                    tension: 0.3
+                });
+                h.update();
+            }
+        }
+
+        async function save() {
+            const name = document.getElementById('in').value;
+            if(!name) return;
+            await fetch('/api/bookmarks', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ name: name })
+            });
+            show();
+        }
+
+        async function show() {
+            const res = await fetch('/api/bookmarks');
+            const b = await res.json();
+            const d = document.getElementById('list');
+            d.innerHTML = '';
+            b.forEach(i => {
+                var s = document.createElement('div');
+                s.className = 'item';
+                s.innerText = i.name;
+                s.onclick = function() { document.getElementById('in').value = i.name; go(false); };
+                d.appendChild(s);
+            });
+        }
+
+        async function clearBookmarks() {
+            if(confirm("Delete Bookmarked Countries?")) {
+                await fetch('/api/bookmarks', { method: 'DELETE' });
+                show();
+            }
+        }
+
+        show();
+    </script>
+</body>
+</html>

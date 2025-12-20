@@ -1,0 +1,78 @@
+<head>
+    <title>Urbanalytics | Visualize Urban Growth</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: white; color: #333; line-height: 1.6; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; border-bottom: 1px solid #eee; }
+        .nav-links a { margin: 0 15px; text-decoration: none; color: #555; font-size: 14px; font-weight: 500; }
+        .auth-btns button { padding: 8px 18px; border-radius: 6px; border: 1px solid #ccc; background: white; cursor: pointer; margin-left: 10px; font-weight: 600; }
+        .blue-btn { background: #4f46e5 !important; color: white !important; border: none !important; }
+
+        .hero { display: flex; padding: 80px 40px; background: #0f172a; color: white; align-items: center; }
+        .hero-text { flex: 1; padding-right: 50px; }
+        .hero-text h1 { font-size: 42px; margin-bottom: 24px; line-height: 1.2; }
+        .hero-image { flex: 1; text-align: right; }
+        .hero-image img { width: 100%; max-width: 600px; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); }
+        .hero-btns { margin-top: 35px; }
+        .hero-btns button { padding: 12px 24px; margin-right: 15px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; transition: 0.2s; }
+
+        .features-header { text-align: center; padding: 80px 20px 40px; }
+        .features-header h2 { font-size: 32px; color: #0f172a; }
+        .features-grid { display: flex; justify-content: center; gap: 30px; padding: 0 40px 80px; max-width: 1200px; margin: 0 auto; }
+        .feature-card { flex: 1; padding: 40px; border: 1px solid #f1f5f9; border-radius: 16px; text-align: center; transition: 0.3s; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .icon-circle { width: 50px; height: 50px; background: #f1f5f9; border-radius: 50%; margin: 0 auto 25px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        .feature-card h3 { font-size: 20px; margin-bottom: 15px; color: #1e293b; }
+        .feature-card p { font-size: 14px; color: #64748b; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div style="font-weight: 800; font-size: 20px; color: #0f172a;">Urbanalytics</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="auth-btns">
+            <button>Bet You Can't Log In</button>
+            <button class="blue-btn">Try To Sign Up</button>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Visualize Urban Growth Worldwide</h1>
+            <p><i>Urbanalytics</i> transforms complex population data into interactive maps and graphs, letting you explore how cities grow and change over time</p>
+            <div class="hero-btns">
+                <button class="blue-btn" onclick="location.href='dashboard.html'">Launch Urbanalytics</button>
+                <button style="background:rgba(255,255,255,0.1); color:white;">Download Evil Virus</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://thumbs.dreamstime.com/b/stock-market-graph-overlaying-city-skyline-dusk-vibrant-candlestick-charts-trend-lines-superimposed-over-409836790.jpg" alt="City Data">
+        </div>
+    </div>
+
+    <div class="features-header">
+        <h2>See Your City Like Never Before</h2>
+        <p style="max-width: 700px; margin: 0 auto; color: #64748b; font-size: 16px;"><i>Urbanalytics</i> turns raw population and urban data into interactive insights. Explore growth trends, compare cities, and understand how urban changes affect you in real time.</p>
+    </div>
+<div class="features-grid">
+    <div class="feature-card">
+        <div class="icon-circle">&#127760;</div>
+            <h3>Interactive Maps</h3>
+            <p>Visualize population density and growth through dynamic, easy-to-understand maps that respond to your input</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-circle">&#128202;</div>
+            <h3>Compare Cities</h3>
+            <p>Analyze multiple cities or countries side by side to understand differences in growth, density, and urban trends</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-circle">&#128100;</div>
+            <h3>Personalized Experience</h3>
+            <p>Bookmark favorite locations, track trends over time, and customize your dashboard to focus on what matters most to you</p>
+        </div>
+    </div>
+</body>
+</html>

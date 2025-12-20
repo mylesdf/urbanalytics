@@ -1,0 +1,73 @@
+<head>
+    <meta charset="UTF-8">
+    <title>About | Urbanalytics</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: white; color: #333; line-height: 1.6; }
+        
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; border-bottom: 1px solid #eee; }
+        .nav-links a { margin: 0 15px; text-decoration: none; color: #555; font-size: 14px; font-weight: 500; }
+        .blue-btn { background: #4f46e5; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+
+        .about-header { padding: 80px 40px; background: #0f172a; color: white; text-align: center; }
+        .about-header h1 { font-size: 42px; margin-bottom: 20px; }
+        .about-header p { font-size: 18px; opacity: 0.9; font-style: italic; }
+
+        .content { max-width: 900px; margin: 80px auto; padding: 0 20px; }
+        .content h2 { color: #0f172a; font-size: 28px; border-bottom: 2px solid #4f46e5; display: inline-block; padding-bottom: 5px; margin-bottom: 25px; }
+        .content p { font-size: 16px; color: #475569; margin-bottom: 40px; }
+
+        .info-grid { display: flex; gap: 30px; margin-top: 50px; }
+        .info-card { flex: 1; padding: 30px; border: 1px solid #f1f5f9; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .info-card h3 { color: #0f172a; margin-top: 0; font-size: 20px; }
+        .info-card ul { padding-left: 20px; color: #64748b; font-size: 14px; }
+        .info-card ul li { margin-bottom: 10px; }
+        
+        strong { color: #1e293b; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div style="font-weight: 800; font-size: 20px; color: #0f172a;">Urbanalytics</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="about.html" style="color:#4f46e5;">About</a>
+        </div>
+        <button class="blue-btn" onclick="location.href='dashboard.html'">Launch Urbanalytics</button>
+    </nav>
+
+    <div class="about-header">
+        <h1>About My Project</h1>
+        <p>Bridging the gap between raw demographic data and urban insight.</p>
+    </div>
+
+    <div class="content">
+        <h2>My Mission</h2>
+        <p>
+            <strong>Urbanalytics</strong> was developed for <strong>INST 377</strong> to provide a streamlined interface for analyzing global population trends. I believe that understanding <em>urban density</em> and <em>growth</em> is key to solving the complex challenges of tomorrow's cities. My tool allows users to visualize, compare, and bookmark critical data points effortlessly.
+        </p>
+        
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>The Technology</h3>
+                <ul>
+                    <li><strong>Node.js Backend:</strong> Authoring custom API endpoints for secure data management.</li>
+                    <li><strong>Leaflet.js:</strong> Providing interactive, high-performance geospatial mapping.</li>
+                    <li><strong>Chart.js:</strong> Visualizing historical population trends with precision.</li>
+                    <li><strong>Supabase:</strong> Storing user bookmarks in a real-time cloud database.</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>The Data Sources</h3>
+                <ul>
+                    <li><strong>The World Bank API:</strong> Sourcing official historical population figures (1975–Present).</li>
+                    <li><strong>RestCountries API:</strong> Providing geographic coordinates and land area data.</li>
+                    <li><strong>OpenStreetMap:</strong> Delivering the underlying map infrastructure.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
