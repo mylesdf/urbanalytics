@@ -7,9 +7,8 @@ Urbanalytics is a full-stack web application designed for urban data exploration
 * **Desktop:** Chrome, Firefox, Safari, and Microsoft Edge.
 * **Mobile:** iOS Safari and Android Chrome.
 
-
 ### Quick Links
 * **Live Site:** https://urbanalytics.vercel.app/
-* **Technical Documentation:** [Read the Developer Manual](./docs/DEVELOPER_MANUAL.md)
+* **Technical Documentation:** [Developer Manual](./docs/DEVELOPER_MANUAL.md)
 
 ---
