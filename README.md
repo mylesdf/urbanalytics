@@ -17,7 +17,7 @@ Urbanalytics is a data visualization dashboard that allows users to analyze glob
 
 ## Setup & Installation
 1. Clone the repository:
-   `git clone [YOUR_GITHUB_URL_HERE]`
+   `git clone https://github.com/myleslaney/urbanalytics`
 2. Install dependencies:
    `npm install`
 3. Run locally:
